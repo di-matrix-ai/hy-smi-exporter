@@ -3,6 +3,9 @@
 Prometheus exporter for Hygon DCU / HCU accelerators. It runs the read-only
 `hy-smi` command, parses JSON when available, falls back to text output for
 older drivers, and exposes per-device metrics under the `hy_smi_` prefix.
+The default scrape avoids detailed one-second statistics. Unique IDs and
+health state are enriched with the read-only `--showuniqueid` and
+`--healthcheck` queries when the summary output omits them.
 
 ## Quick start
 
@@ -13,16 +16,21 @@ make build
 make test
 ```
 
-Run it on a host where `hy-smi` or `hcu-smi` is available:
+Run it on a host where `hy-smi` is available:
 
 ```bash
 ./bin/hy-smi-exporter \
-  --web.listen-address=:9393 \
-  --hy-smi.path=/usr/bin/hy-smi
+  --web.listen-address=:9584 \
+  --hy-smi.path=/usr/bin/hy-smi \
+  --hy-smi.collect-1s-stats=false
 ```
 
-Metrics are available at <http://localhost:9393/metrics> and the liveness
-endpoint is <http://localhost:9393/healthz>.
+Metrics are available at <http://localhost:9584/metrics> and the liveness
+endpoint is <http://localhost:9584/healthz>.
+
+`hy_smi_up` reports whether the most recent vendor-tool collection succeeded.
+Prometheus supplies the target `instance` label; the exporter does not create
+its own `instance` label.
 
 Tagged releases publish Linux `amd64` and `arm64` archives. The first release
 does not publish or support a container image.
@@ -44,19 +52,26 @@ Planned community work is tracked in [`ROADMAP.md`](ROADMAP.md).
 ## Requirements
 
 - Go 1.23+ to build.
-- A driver, firmware, DTK, and `hy-smi` / `hcu-smi` combination listed in the
-  verified compatibility matrix.
-- A host installation of `hy-smi` or `hcu-smi`; container deployment is outside
-  the compatibility scope of `v0.1.0`.
+- A supported vendor driver and a `hy-smi` command interface whose
+  output remains compatible with the current parser. The compatibility matrix
+  distinguishes interface-based support from real-device verification.
+- A host installation of `hy-smi`; container deployment is outside
+  the compatibility scope of `v1.0.0`.
 
 The exporter invokes only read-only commands. It never uses `--set*`,
 `--rasinject`, `--load*driver`, or `--reset*` options.
 
+Detailed utilization and PCIe/XHCL/DF/UMC bandwidth metrics may require
+one-second statistical queries and are disabled by default to keep scrape
+latency predictable on multi-card hosts. Enable them with
+`--hy-smi.collect-1s-stats=true` or
+`HY_SMI_EXPORTER_COLLECT_1S_STATS=true`.
+
 ## Deployment examples
 
 See the [`examples/`](examples/) directory for systemd, environment variables,
-and Prometheus discovery examples. Docker Compose and Kubernetes files are
-retained as future adaptation drafts and are not supported in `v0.1.0`.
+and Prometheus discovery examples. Container deployment files are not included
+because container scenarios are outside the `v1.0.0` support scope.
 The Chinese README contains the complete option and metric reference:
 [`README.md`](README.md).
 

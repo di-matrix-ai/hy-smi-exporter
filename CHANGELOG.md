@@ -11,10 +11,20 @@ and releases use [Semantic Versioning](https://semver.org/).
 
 - Community contribution, security, and release documentation.
 - Automated test, vet, build, and tagged release workflows.
-- Automated publication of versioned Linux artifacts; container publication is
-  reserved for a later compatibility scope.
+- Draft publication of versioned Linux artifacts with manual approval before
+  the GitHub Release becomes public.
+- Optional `--hy-smi.collect-1s-stats` collection for detailed utilization and
+  bandwidth statistics, disabled by default for predictable multi-card scrape
+  latency.
 
-## [0.1.0] - Unreleased
+### Fixed
+
+- Populate K100_AI Unique ID and health labels through dedicated read-only
+  `--showuniqueid` and `--healthcheck` enrichment queries.
+- Remove unsupported alternate command-name references; `hy-smi` is the only
+  vendor command used by the exporter.
+
+## [1.0.0] - 2026-11-13
 
 ### Added
 

@@ -10,12 +10,12 @@ permissions:
 
 jobs:
   release:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
           cache: true
@@ -23,10 +23,14 @@ jobs:
         env:
           EXPECTED_MODULE: github.com/${{ github.repository }}
         run: ./scripts/check-release-materials.sh
-      - uses: goreleaser/goreleaser-action@v6
+      - uses: goreleaser/goreleaser-action@v7
         with:
           distribution: goreleaser
           version: '~> v2'
           args: release --clean
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Release remains draft
+        run: |
+          echo "GoReleaser created a draft release."
+          echo "Verify artifacts, checksums and approvals before publishing it manually."

@@ -1,3 +1,4 @@
-# Dingmao owns release and repository changes. Hygon collaborators review
-# changes involving device, driver, vendor-tool or metric compatibility.
-* @di-matrix-ai @zqwangadv @kinglong08
+# Shanghai Ding Mao Information Technology Co., Ltd. maintains final review
+# and merge responsibility. Community technical collaborators may be invited
+# to review relevant changes without becoming mandatory code owners.
+* @estericShen
