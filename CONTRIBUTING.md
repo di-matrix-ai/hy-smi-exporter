@@ -18,7 +18,7 @@ values unless they have been reviewed and redacted.
 
 ## Development
 
-Requirements are Go 1.23 or newer and a working Go toolchain. The test suite
+Requirements are Go 1.26 or newer and a working Go toolchain. The test suite
 does not require a real Hygon device; it uses fixtures and stub commands.
 
 ```bash

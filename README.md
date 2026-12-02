@@ -93,7 +93,7 @@ hy-smi --showmemavailable --json      # 仅当主查询缺少显存统计时
 
 ## 环境要求
 
-- Go 1.23+（编译时需要）
+- Go 1.26+（编译时需要）
 - `hy-smi` 命令可执行（在 `$PATH` 中或通过 `--hy-smi.path` 指定）
 - 目标设备应由对应驱动正常支持，且 `hy-smi` 命令输出与当前解析实现兼容；具体支持范围和实测状态见 [兼容性矩阵](docs/compatibility.md)
 - 首版支持直接运行或 systemd；容器、Docker Compose 和 Kubernetes 不属于首版兼容范围

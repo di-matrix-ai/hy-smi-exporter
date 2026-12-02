@@ -9,7 +9,7 @@ health state are enriched with the read-only `--showuniqueid` and
 
 ## Quick start
 
-Build and test with Go 1.23 or newer:
+Build and test with Go 1.26 or newer:
 
 ```bash
 make build
@@ -51,7 +51,7 @@ Planned community work is tracked in [`ROADMAP.md`](ROADMAP.md).
 
 ## Requirements
 
-- Go 1.23+ to build.
+- Go 1.26+ to build.
 - A supported vendor driver and a `hy-smi` command interface whose
   output remains compatible with the current parser. The compatibility matrix
   distinguishes interface-based support from real-device verification.
