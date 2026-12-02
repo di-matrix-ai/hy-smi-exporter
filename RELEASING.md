@@ -7,7 +7,7 @@ This project uses semantic version tags and GoReleaser.
 2. Update `CHANGELOG.md` and move the relevant entries from `Unreleased` into a
    dated version section.
 3. Run `make release-check`, `make fmt`, `make test`, `make vet`, and
-   `make build` on a machine with Go 1.23 or newer. Also run
+   `make build` on a machine with Go 1.26 or newer. Also run
    `goreleaser release --snapshot --clean` to validate packaging without
    publishing a release.
 4. Record the commit, build environment and CI run in `BUILD_INFO.md`; complete
