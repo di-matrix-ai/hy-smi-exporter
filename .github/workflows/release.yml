@@ -23,7 +23,7 @@ jobs:
         env:
           EXPECTED_MODULE: github.com/${{ github.repository }}
         run: ./scripts/check-release-materials.sh
-      - uses: goreleaser/goreleaser-action@v6
+      - uses: goreleaser/goreleaser-action@v7
         with:
           distribution: goreleaser
           version: '~> v2'
